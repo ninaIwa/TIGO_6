@@ -1,0 +1,199 @@
+TIGO JSP NAVIGATION FIX REPORT
+Generated: 2026-12-16
+
+OVERALL RESULT: PASSED FOR HOMEPAGE, LOGIN, REGISTER, AND CUSTOMER FLOW
+
+1. CAUSE OF THE 404
+
+The homepage linked to root-level files:
+
+- /login.jsp
+- /register.jsp
+
+The actual NetBeans project stores these forms in:
+
+- /LOGIN/LoginForm.jsp
+- /REGISTER/RegisterForm.jsp
+
+The project also contained outdated authHandler redirects and JSP links
+to /auth/login/... and /auth/register/... directories that do not exist.
+
+The old URLs /TIGO_WebApp/login.jsp and /TIGO_WebApp/register.jsp
+remain intentionally absent and return HTTP 404.
+
+2. ACTUAL PROJECT STRUCTURE USED
+
+The actual NetBeans project uses:
+
+- web/index.jsp
+- web/LOGIN/LoginForm.jsp
+- web/LOGIN/ForgotPasswordForm.jsp
+- web/LOGIN/ResetPasswordForm.jsp
+- web/REGISTER/RegisterForm.jsp
+- web/window/admin_window.jsp
+- web/window/customer_window.jsp
+- web/window/marketer_window.jsp
+
+No root-level login.jsp or register.jsp was created.
+
+3. FILES MODIFIED
+
+- web/index.jsp
+- web/LOGIN/LoginForm.jsp
+- web/LOGIN/ForgotPasswordForm.jsp
+- web/LOGIN/ResetPasswordForm.jsp
+- web/REGISTER/RegisterForm.jsp
+- src/java/controller/authHandler.java
+- web/window/admin_window.jsp
+- web/window/customer_window.jsp
+- web/window/marketer_window.jsp
+- web/BOOKING/standardbookingForm.jsp
+- web/BOOKING/cancelBookingForm.jsp
+- src/java/controller/bookingHandler.java
+- web/WEB-INF/web.xml
+- nbproject/private/private.xml
+
+4. CORRECTED NAVIGATION
+
+Homepage:
+- Login -> /LOGIN/LoginForm.jsp
+- Registration -> /REGISTER/RegisterForm.jsp
+
+LoginForm:
+- Login current page -> /LOGIN/LoginForm.jsp
+- Sign Up -> /REGISTER/RegisterForm.jsp
+- Forgot password -> /authHandler?operation=selectForgotPassword
+- Register here -> /REGISTER/RegisterForm.jsp
+
+RegisterForm:
+- Login -> /LOGIN/LoginForm.jsp
+- Sign Up -> /REGISTER/RegisterForm.jsp
+
+ForgotPasswordForm:
+- Login -> /LOGIN/LoginForm.jsp
+- Sign Up -> /REGISTER/RegisterForm.jsp
+- Back to Sign In -> /LOGIN/LoginForm.jsp
+
+ResetPasswordForm:
+- Login -> /LOGIN/LoginForm.jsp
+- Sign Up -> /REGISTER/RegisterForm.jsp
+- Back to Sign In -> /LOGIN/LoginForm.jsp
+
+authHandler:
+- Login failure -> /LOGIN/LoginForm.jsp
+- Registration failure -> /REGISTER/RegisterForm.jsp
+- Registration success -> /LOGIN/LoginForm.jsp
+- Forgot-password selection -> /LOGIN/ForgotPasswordForm.jsp
+- Reset-password link -> /LOGIN/ResetPasswordForm.jsp?resetToken=...
+- Logout -> /LOGIN/LoginForm.jsp
+
+5. FORM ACTIONS
+
+- LoginForm.jsp posts to /authHandler with operation=login.
+- RegisterForm.jsp posts to /authHandler with operation=register.
+- ForgotPasswordForm.jsp posts to /authHandler with operation=submitEmail.
+- ResetPasswordForm.jsp posts to /authHandler with operation=resetPassword.
+
+The form field names match authHandler parameters.
+
+6. GLASSFISH AND APPLICATION URL
+
+Actual HTTP listener port: 8080
+Actual application context path: /TIGO_WebApp
+
+Correct application URLs:
+
+- http://localhost:8080/TIGO_WebApp/
+- http://localhost:8080/TIGO_WebApp/LOGIN/LoginForm.jsp
+- http://localhost:8080/TIGO_WebApp/REGISTER/RegisterForm.jsp
+- http://localhost:8080/TIGO_WebApp/LOGIN/ForgotPasswordForm.jsp
+- http://localhost:8080/TIGO_WebApp/LOGIN/ResetPasswordForm.jsp
+
+7. CLEAN AND BUILD
+
+Status: PASSED
+
+Command:
+- ant clean dist
+
+Result:
+- Compiled 9 Java source files.
+- Produced dist/TIGO_WebApp.war.
+- BUILD SUCCESSFUL.
+
+8. DEPLOYMENT
+
+Status: PASSED
+
+The rebuilt TIGO_WebApp.war was deployed to GlassFish 4.1.1 using
+the existing TIGO_WebApp application name.
+
+9. HTTP TESTS
+
+- Homepage: HTTP 200
+- LoginForm.jsp: HTTP 200
+- RegisterForm.jsp: HTTP 200
+- ForgotPasswordForm.jsp: HTTP 200
+- ResetPasswordForm.jsp: HTTP 200
+- CSS style.css: HTTP 200 text/css
+- JavaScript js.js: HTTP 200 text/javascript
+- External homepage image URL: HTTP 200 image/jpeg
+- /testDBConnection: not present in this actual project
+
+The obsolete root URLs:
+- /TIGO_WebApp/login.jsp: HTTP 404
+- /TIGO_WebApp/register.jsp: HTTP 404
+
+This is expected because the root-level files intentionally do not exist.
+
+10. AUTHENTICATION TESTS
+
+Invalid login:
+- PASSED: Returned "Invalid email address or password."
+
+Empty login:
+- PASSED: Returned "Email address and password are required."
+
+Password mismatch:
+- PASSED: Returned "Password and confirmation password do not match."
+
+Customer registration:
+- PASSED: A temporary customer was registered.
+- PASSED: Registration redirected to /LOGIN/LoginForm.jsp.
+- PASSED: The record was inserted in APP.CUSTOMER.
+- PASSED: Password format was PBKDF2_HASH.
+- The temporary test row was deleted after testing.
+
+Customer login:
+- PASSED: Login redirected to /window/customer_window.jsp.
+- PASSED: The customer dashboard flow returned HTTP 200.
+
+Logout:
+- PASSED: Logout redirected to /LOGIN/LoginForm.jsp.
+
+Admin login:
+- NOT TESTED: APP.ADMIN contains zero rows.
+
+Marketer login:
+- NOT TESTED: APP.MARKETER contains zero rows.
+
+No Admin or Marketer credentials were invented.
+
+11. ADDITIONAL CORRECTIONS
+
+- Corrected the actual booking page filename from viewBookingForm.jsp
+  to viewBoooking.jsp in related navigation references.
+- Corrected admin and marketer overview links to their actual window JSPs.
+- Corrected admin and marketer standalone forwarding to an existing
+  booking page instead of nonexistent dashboard files.
+- Added index.jsp to web.xml welcome-file-list.
+- Removed stale root login.jsp/register.jsp open-file entries from
+  NetBeans private metadata.
+
+12. REMAINING ITEMS
+
+- Admin login requires an authorised existing APP.ADMIN record.
+- Marketer login requires an authorised existing APP.MARKETER record.
+- SMTP configuration is required for password-reset email delivery.
+- The actual project has no local image folder; the homepage uses external
+  Unsplash image URLs, and one representative image URL was verified.

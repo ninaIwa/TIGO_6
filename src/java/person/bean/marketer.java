@@ -1,0 +1,120 @@
+package person.bean;
+
+import java.io.Serializable;
+import java.sql.Date;
+import java.sql.Timestamp;
+
+public class marketer implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    private int marketerId;
+    private String fullName;
+    private String phone;
+    private String email;
+    private String passwordHash;
+    private String accountStatus;
+    private Date registrationDate;
+    private Timestamp lastLoginAt;
+    private Timestamp createdAt;
+    private Timestamp updatedAt;
+
+    public marketer() {
+    }
+
+    public marketer(int marketerId, String fullName, String phone,
+            String email, String passwordHash, String accountStatus,
+            Date registrationDate, Timestamp lastLoginAt,
+            Timestamp createdAt, Timestamp updatedAt) {
+        this.marketerId = marketerId;
+        this.fullName = fullName;
+        this.phone = phone;
+        this.email = email;
+        this.passwordHash = passwordHash;
+        this.accountStatus = accountStatus;
+        this.registrationDate = registrationDate;
+        this.lastLoginAt = lastLoginAt;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+    }
+
+    public int getMarketerId() {
+        return marketerId;
+    }
+
+    public void setMarketerId(int marketerId) {
+        this.marketerId = marketerId;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+
+    public String getAccountStatus() {
+        return accountStatus;
+    }
+
+    public void setAccountStatus(String accountStatus) {
+        this.accountStatus = accountStatus;
+    }
+
+    public Date getRegistrationDate() {
+        return registrationDate;
+    }
+
+    public void setRegistrationDate(Date registrationDate) {
+        this.registrationDate = registrationDate;
+    }
+
+    public Timestamp getLastLoginAt() {
+        return lastLoginAt;
+    }
+
+    public void setLastLoginAt(Timestamp lastLoginAt) {
+        this.lastLoginAt = lastLoginAt;
+    }
+
+    public Timestamp getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Timestamp createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public Timestamp getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(Timestamp updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+}
+

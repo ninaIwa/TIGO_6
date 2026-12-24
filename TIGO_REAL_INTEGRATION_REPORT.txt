@@ -1,0 +1,292 @@
+TIGO REAL INTEGRATION REPORT
+Generated: 2026-12-16
+
+OVERALL RESULT: PASSED FOR CUSTOMER INTEGRATION
+
+STATUS SUMMARY
+
+Item                         Status
+Java compilation             PASSED
+Database connection          PASSED
+Database metadata inspection PASSED
+AccountDAO                   PASSED
+authHandler                  PASSED
+JSP frontend connection      PASSED
+Customer registration        PASSED
+Customer login               PASSED
+Admin login                  NOT TESTED
+Marketer login               NOT TESTED
+Dashboard role protection    PASSED
+GlassFish deployment         PASSED
+Frontend assets              PASSED
+
+1. PROJECT INSPECTED
+
+The actual local project was inspected at:
+C:\Users\User\Documents\NetBeansProjects\TIGO_WebApp
+
+Actual source packages:
+- controller: authHandler.java, bookingHandler.java, packageHandler.java,
+  DBConnectionTestServlet.java
+- dao: AccountDAO.java
+- util: DBConnection.java
+- person.bean: customer.java, admin.java, marketer.java
+
+The actual project uses person.bean, not a model package. No duplicate
+model package or duplicate authentication controller was created.
+
+Actual authentication JSPs:
+- web/LOGIN/LoginForm.jsp
+- web/REGISTER/RegisterForm.jsp
+- web/LOGIN/ForgotPasswordForm.jsp
+- web/LOGIN/ResetPasswordForm.jsp
+- web/index.jsp
+
+Actual frontend assets:
+- web/assets/css/style.css
+- web/assets/css/forms.css
+- web/assets/css/booking.css
+- web/assets/js/js.js
+- No local image files were present; the homepage uses external images.
+
+2. DATABASE INSPECTION
+
+Live Derby database:
+- Database: TigoDB
+- Host: localhost
+- Port: 1527
+- Username: app
+- Password: app
+- Schema: APP
+- JDBC URL: jdbc:derby://localhost:1527/TigoDB
+
+Live tables:
+- APP.CUSTOMER
+- APP.ADMIN
+- APP.MARKETER
+- APP.BOOKING
+- APP.FEEDBACK
+- APP.PACKAGE
+
+Actual account table columns:
+
+CUSTOMER:
+- CUSTOMER_ID INTEGER NOT NULL, primary key
+- CUSTOMER_CODE VARCHAR(20)
+- FULL_NAME VARCHAR(100)
+- PHONE VARCHAR(20)
+- ADDRESS VARCHAR(250)
+- EMAIL VARCHAR(254)
+- PASSWORD_HASH VARCHAR(255)
+- ACCOUNT_STATUS VARCHAR(20)
+- REGISTRATION_DATE DATE
+
+ADMIN:
+- ADMIN_ID INTEGER NOT NULL, primary key
+- ADMIN_CODE VARCHAR(20)
+- FULL_NAME VARCHAR(100)
+- PHONE VARCHAR(20)
+- EMAIL VARCHAR(254)
+- PASSWORD_HASH VARCHAR(255)
+- ACCOUNT_STATUS VARCHAR(20)
+- REGISTRATION_DATE DATE
+
+MARKETER:
+- MARKETER_ID INTEGER NOT NULL, primary key
+- FULL_NAME VARCHAR(100)
+- PHONE VARCHAR(20)
+- EMAIL VARCHAR(254)
+- PASSWORD_HASH VARCHAR(255)
+- ACCOUNT_STATUS VARCHAR(20)
+- REGISTRATION_DATE DATE
+
+Metadata findings:
+- The primary-key columns are not auto-incremented.
+- All non-ID columns are nullable in the live schema.
+- No unique constraints were found for email or customer_code.
+- No default values were found for account_status or registration_date.
+- No foreign keys were found on the three account tables.
+- The live schema does not contain LAST_LOGIN_AT, CREATED_AT or UPDATED_AT.
+
+No database schema changes were made.
+
+3. DATABASE CONNECTION
+
+DBConnection.java uses:
+- InitialContext
+- lookup("jdbc/myDatasource")
+- DataSource.getConnection()
+
+The project deployment descriptor now declares:
+- web.xml resource-ref jdbc/myDatasource
+- glassfish-web.xml resource mapping
+- glassfish-resources.xml JDBC pool and jdbc/myDatasource resource
+
+Live GlassFish verification:
+- JDBC resource jdbc/myDatasource exists.
+- Pool DerbyPool uses org.apache.derby.jdbc.ClientDriver.
+- Pool URL is jdbc:derby://localhost:1527/TigoDB.
+- Pool user/password are app/app.
+- /testDBConnection returned:
+  "TIGO Derby database connection successful."
+
+4. FILES MODIFIED
+
+- src/java/dao/AccountDAO.java
+- src/java/controller/authHandler.java
+- web/index.jsp
+- web/LOGIN/LoginForm.jsp
+- web/LOGIN/ForgotPasswordForm.jsp
+- web/LOGIN/ResetPasswordForm.jsp
+- web/REGISTER/RegisterForm.jsp
+- web/window/customer_window.jsp
+- web/window/admin_window.jsp
+- web/window/marketer_window.jsp
+- web/WEB-INF/web.xml
+- web/WEB-INF/glassfish-web.xml
+- web/WEB-INF/glassfish-resources.xml
+- TIGO_REAL_INTEGRATION_REPORT.txt
+
+No frontend design or layout was redesigned.
+
+5. ACCOUNTDAO CORRECTIONS
+
+AccountDAO now:
+- Uses DBConnection.getConnection().
+- Uses PreparedStatement.
+- Uses try-with-resources.
+- Uses the actual APP.CUSTOMER, APP.ADMIN and APP.MARKETER tables.
+- Maps actual live columns to the existing person.bean classes.
+- Throws SQLException to authHandler instead of silently returning false/null.
+- Supplies CUSTOMER_ID explicitly because the live table is not
+  auto-incremented.
+
+The following methods are implemented:
+- emailExists(String)
+- registerCustomer(customer)
+- findCustomerByEmail(String)
+- findAdminByEmail(String)
+- findMarketerByEmail(String)
+- updateCustomerPassword(String, String)
+
+6. AUTHHANDLER CORRECTIONS
+
+authHandler now:
+- Uses one AccountDAO instance.
+- Catches SQL exceptions and reports database availability errors.
+- Searches CUSTOMER, then ADMIN, then MARKETER.
+- Uses existing PBKDF2-SHA1 password verification.
+- Stores authRole, authId, authEmail, authName and authUser.
+- Renews the session ID after successful login.
+- Redirects to the correct window JSP.
+- Uses the actual LOGIN and REGISTER folder paths.
+
+7. FRONTEND CONNECTION
+
+The existing JSP forms post to /authHandler:
+- Login: operation=login
+- Registration: operation=register
+- Forgot password: operation=submitEmail
+- Reset password: operation=resetPassword
+
+The form parameter names match authHandler:
+- email
+- password
+- fullName
+- phone
+- address
+- confirmPassword
+- resetToken
+
+Broken JavaScript references were corrected from assets/js/script.js
+to the actual file assets/js/js.js.
+
+8. ROLE PROTECTION
+
+Direct access to each role window now checks authRole:
+- customer_window.jsp requires Customer.
+- admin_window.jsp requires Admin.
+- marketer_window.jsp requires Marketer.
+
+Unauthenticated direct dashboard access redirects to
+/LOGIN/LoginForm.jsp.
+
+9. BUILD AND DEPLOYMENT
+
+Clean and Build:
+- PASSED: ant clean dist
+- Compiled 9 Java source files.
+- Produced dist/TIGO_WebApp.war.
+- BUILD SUCCESSFUL.
+
+GlassFish deployment:
+- PASSED: TIGO_WebApp deployed to GlassFish 4.1.1.
+- Application URL:
+  http://localhost:8080/TIGO_WebApp/
+
+HTTP tests:
+- Homepage: HTTP 200
+- LoginForm.jsp: HTTP 200
+- RegisterForm.jsp: HTTP 200
+- ForgotPasswordForm.jsp: HTTP 200
+- ResetPasswordForm.jsp: HTTP 200
+- assets/js/js.js: HTTP 200 text/javascript
+- /testDBConnection: HTTP 200
+
+10. CUSTOMER REGISTRATION TEST
+
+Status: PASSED
+
+A temporary customer was registered through the deployed
+/authHandler registration operation.
+
+Test email:
+- tigo.real.integration@example.invalid
+
+Verified Derby record:
+- CUSTOMER_ID: 1
+- CUSTOMER_CODE: TIGO-C40851105
+- FULL_NAME: TIGO Real Integration Test
+- PHONE: 0123456789
+- ADDRESS: Test Address
+- EMAIL: tigo.real.integration@example.invalid
+- PASSWORD_HASH format: PBKDF2_HASH
+- ACCOUNT_STATUS: Active
+- REGISTRATION_DATE: 2026-12-16
+
+The registration response redirected to:
+- /LOGIN/LoginForm.jsp
+
+Duplicate registration validation was also verified.
+
+11. CUSTOMER LOGIN TEST
+
+Status: PASSED
+
+The temporary customer logged in through /authHandler.
+
+Verified:
+- Login redirected to /window/customer_window.jsp.
+- Customer dashboard returned HTTP 200.
+- Logout redirected to /LOGIN/LoginForm.jsp.
+- The session was invalidated.
+
+12. ADMIN AND MARKETER TESTS
+
+Status: NOT TESTED
+
+Live database counts:
+- APP.ADMIN: 0 rows
+- APP.MARKETER: 0 rows
+
+No Admin or Marketer credentials were invented.
+
+13. REMAINING CONFIGURATION
+
+- SMTP configuration is required for password-reset email delivery.
+- Admin login requires an authorised existing APP.ADMIN account.
+- Marketer login requires an authorised existing APP.MARKETER account.
+- The actual project has no local image files; external image URLs remain
+  in the existing homepage.
+
+END OF REPORT

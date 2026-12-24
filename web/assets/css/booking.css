@@ -1,0 +1,347 @@
+.td-customer-booking-dialog {
+  width: min(760px, calc(100% - 24px));
+  max-height: min(92vh, 900px);
+  overflow: hidden;
+  border: 1px solid var(--gold);
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--midnight);
+  box-shadow: 0 25px 80px rgb(7 26 47 / 35%);
+}
+
+.td-customer-booking-dialog::backdrop {
+  background: rgb(7 26 47 / 70%);
+  backdrop-filter: blur(3px);
+}
+
+.td-customer-booking-dialog .td-dialog-content {
+  display: flex;
+  max-height: inherit;
+  flex-direction: column;
+  padding: 0;
+}
+
+.td-customer-booking-dialog .td-dialog-head {
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 19px 24px;
+  border-color: rgb(16 42 67 / 12%);
+  background: var(--white);
+}
+
+.td-customer-booking-dialog .td-dialog-head h2 {
+  color: var(--midnight);
+  font-family: var(--serif);
+  font-size: 27px;
+}
+
+.td-booking-kicker,
+.td-booking-summary-item span,
+.td-booking-field label,
+.td-booking-options-title,
+.td-booking-price-title {
+  color: var(--ocean);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.td-booking-kicker {
+  margin: 0 0 4px;
+}
+
+.td-customer-booking-dialog .td-dialog-close {
+  width: 36px;
+  height: 36px;
+  border-color: rgb(16 42 67 / 20%);
+  border-radius: 50%;
+  color: var(--midnight);
+  font-size: 23px;
+}
+
+.td-customer-booking-dialog .td-dialog-close:hover {
+  background: var(--cream);
+}
+
+.td-booking-form {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 24px 24px;
+}
+
+.td-booking-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.td-booking-package-summary,
+.td-booking-price-card {
+  padding: 17px;
+  border: 1px solid rgb(16 42 67 / 12%);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.td-booking-package-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.td-booking-summary-item span,
+.td-booking-summary-item strong {
+  display: block;
+}
+
+.td-booking-summary-item strong {
+  margin-top: 5px;
+  color: var(--midnight);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.td-booking-summary-name {
+  grid-column: 1 / -1;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgb(16 42 67 / 10%);
+}
+
+.td-booking-summary-name strong {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.td-booking-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.td-booking-field {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+
+.td-booking-field input,
+.td-booking-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid rgb(16 42 67 / 22%);
+  border-radius: 9px;
+  outline: none;
+  background: var(--white);
+  color: var(--midnight);
+  font: inherit;
+  font-size: 12px;
+}
+
+.td-booking-field textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.td-booking-field input:focus,
+.td-booking-field textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgb(198 161 91 / 16%);
+}
+
+.td-booking-option-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 17px;
+}
+
+.td-booking-option-summary > div {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgb(16 42 67 / 12%);
+  border-radius: 10px;
+  background: var(--cream);
+}
+
+.td-booking-option-summary span,
+.td-booking-option-summary strong,
+.td-booking-option-summary small {
+  display: block;
+}
+
+.td-booking-option-summary span {
+  color: var(--ocean);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.td-booking-option-summary strong {
+  margin-top: 5px;
+  color: var(--midnight);
+  font-size: 10px;
+}
+
+.td-booking-option-summary small {
+  margin-top: 4px;
+  color: var(--ocean);
+  font-size: 9px;
+}
+
+.td-booking-price-card {
+  margin: 0 0 17px;
+}
+
+.td-booking-price-title {
+  margin: 0 0 12px;
+}
+
+.td-booking-price-card dl {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+}
+
+.td-booking-price-card dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.td-booking-price-card dt {
+  color: var(--ocean);
+  font-size: 10px;
+}
+
+.td-booking-price-card dd {
+  margin: 0;
+  color: var(--midnight);
+  font-size: 10px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.td-booking-price-card .td-booking-price-total {
+  padding-top: 11px;
+  border-top: 1px solid rgb(16 42 67 / 12%);
+}
+
+.td-booking-price-card .td-booking-price-total dt,
+.td-booking-price-card .td-booking-price-total dd {
+  color: var(--gold-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.td-booking-feedback {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--gold);
+  border-radius: 9px;
+  background: var(--cream);
+  color: var(--midnight);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.td-booking-feedback[data-state="error"] {
+  border-left-color: var(--navy);
+  background: var(--white);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.td-booking-my-bookings {
+  display: inline-flex;
+  margin-top: 12px;
+  color: var(--ocean);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.td-booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.td-customer-booking-dialog .td-booking-confirm {
+  min-height: 46px;
+  flex: 1 1 220px;
+  justify-content: center;
+  border: 0;
+  border-radius: 9px;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.td-customer-booking-dialog .td-booking-confirm:hover {
+  background: var(--gold-dark);
+}
+
+.td-customer-booking-dialog .td-booking-cancel {
+  min-height: 46px;
+  border: 1px solid rgb(16 42 67 / 22%);
+  border-radius: 9px;
+  background: var(--white);
+  color: var(--midnight);
+}
+
+.td-customer-booking-dialog .td-dialog-foot {
+  flex: 0 0 auto;
+  padding: 12px 24px 17px;
+  border-color: rgb(16 42 67 / 12%);
+}
+
+.td-customer-booking-dialog .td-dialog-foot .td-button {
+  min-height: 40px;
+  border-radius: 9px;
+  background: var(--cream);
+  color: var(--midnight);
+}
+
+.td-booking-form fieldset:disabled {
+  opacity: .68;
+}
+
+@media (max-width: 620px) {
+  .td-customer-booking-dialog {
+    max-height: 94vh;
+    border-radius: 13px;
+  }
+
+  .td-customer-booking-dialog .td-dialog-head {
+    padding: 15px 17px;
+  }
+
+  .td-booking-form {
+    padding: 16px 17px 19px;
+  }
+
+  .td-booking-package-summary,
+  .td-booking-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .td-booking-summary-name {
+    grid-column: auto;
+  }
+
+  .td-booking-option-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .td-customer-booking-dialog .td-dialog-foot {
+    padding: 11px 17px 14px;
+  }
+}
